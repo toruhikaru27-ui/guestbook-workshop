@@ -94,3 +94,14 @@ jobs:
             fi
           fi
           docker push "$IMAGE"
+      - name: Demonstrate upgrade and rollback
+        if: github.ref == 'refs/tags/v0.2.0'
+        env:
+          POSTGRES_DB: guestbook
+          POSTGRES_USER: guestbook
+        run: |
+          set -euo pipefail
+          export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$POSTGRES_PASSWORD"
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          python scripts/verify-rollout.py "$image:v0.1.1" "$image:v0.2.0"

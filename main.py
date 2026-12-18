@@ -26,6 +26,12 @@ async def lifespan(app: FastAPI):
             "CREATE TABLE IF NOT EXISTS messages ("
             "id SERIAL PRIMARY KEY, author TEXT, text TEXT)"
         )
+        conn.execute(
+            "ALTER TABLE messages ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ"
+        )
+        conn.execute(
+            "ALTER TABLE messages ALTER COLUMN created_at SET DEFAULT CURRENT_TIMESTAMP"
+        )
     yield
 
 
