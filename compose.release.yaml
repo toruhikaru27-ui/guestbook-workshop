@@ -1,0 +1,4 @@
+services:
+  app:
+    build: !reset null
+    image: ${GUESTBOOK_IMAGE:?Set GUESTBOOK_IMAGE to a versioned image}
