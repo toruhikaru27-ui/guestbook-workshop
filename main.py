@@ -6,7 +6,6 @@ from pydantic import BaseModel
 
 from config import settings
 
-
 GREETING = "Добро пожаловать в гостевую книгу!"
 
 
@@ -65,3 +64,8 @@ def add_message(message: Message):
             (message.author, message.text),
         )
     return {"ok": True}
+
+
+@app.get("/version")
+def version():
+    return {"version": settings.app_version}
