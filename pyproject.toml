@@ -5,6 +5,8 @@ requires-python = "==3.12.14"
 dependencies = [
     "fastapi",
     "psycopg[binary]",
+    "prometheus-client",
+    "structlog",
     "pydantic-settings",
     "uvicorn",
 ]

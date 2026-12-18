@@ -1,0 +1,10 @@
+groups:
+  - name: guestbook
+    rules:
+      - alert: GuestbookHighRequestRate
+        expr: sum(rate(guestbook_http_requests_total[20s])) > 8
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: Guestbook request rate exceeds 8 requests per second

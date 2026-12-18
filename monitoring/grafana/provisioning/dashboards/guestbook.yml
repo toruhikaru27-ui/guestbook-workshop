@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: Guestbook
+    folder: Guestbook
+    type: file
+    disableDeletion: true
+    editable: false
+    options:
+      path: /var/lib/grafana/dashboards
