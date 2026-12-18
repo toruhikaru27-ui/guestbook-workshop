@@ -5,7 +5,7 @@
 Из корня репозитория подготовьте `.env` по [инструкции в README](README.md). Для приватного пакета выполните `docker login ghcr.io -u <ваш-логин>` с учётными данными, у которых есть право чтения пакета. Для выката и отката используйте один каталог и то же имя проекта Compose, чтобы приложение подключалось к тому же тому PostgreSQL.
 
 ```bash
-export GUESTBOOK_IMAGE=ghcr.io/toruhikaru27-ui/guestbook-workshop:v0.1.0
+export GUESTBOOK_IMAGE=ghcr.io/toruhikaru27-ui/guestbook-workshop:v0.1.1
 docker compose -f compose.yaml -f compose.release.yaml pull app
 docker compose -f compose.yaml -f compose.release.yaml up -d --wait --no-build app
 curl -fsS http://localhost:3000/health
