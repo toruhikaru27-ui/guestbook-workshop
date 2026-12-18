@@ -59,5 +59,7 @@ GitHub Actions запускает Ruff и pytest с PostgreSQL на каждый
 
 - [Запуски GitHub Actions](https://github.com/toruhikaru27-ui/guestbook-workshop/actions)
 - [Пакет GHCR](https://github.com/toruhikaru27-ui/guestbook-workshop/pkgs/container/guestbook-workshop)
+- [Релизы на GitHub](https://github.com/toruhikaru27-ui/guestbook-workshop/releases)
+- [Успешный выкат и откат v0.2.0](https://github.com/toruhikaru27-ui/guestbook-workshop/actions/runs/50274577614)
 - [История версий](CHANGELOG.md)
 - [Выкат, диагностика и откат](RUNBOOK.md)
