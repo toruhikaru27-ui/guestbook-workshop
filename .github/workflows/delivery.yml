@@ -37,7 +37,7 @@ jobs:
           version: '0.13.9'
       - run: uv sync --locked
       - run: uv run --locked ruff check .
-      - run: uv run --locked pytest
+      - run: uv run --locked python -m pytest
 
   publish:
     needs: check
