@@ -55,7 +55,7 @@ curl -fsS "$url/messages"
 
 ## CI и релизы
 
-GitHub Actions запускает Ruff и pytest с PostgreSQL на каждый push и pull request. После успешной проверки push в `main` публикует образ `:latest` в GHCR. Тег вида `v0.1.0` публикует образ с той же версией. Тег должен указывать на коммит из `main` и совпадать с версией в `pyproject.toml`.
+GitHub Actions запускает Ruff и pytest с PostgreSQL на каждый push и pull request. После успешной проверки push в `main` публикует образ `:latest` в GHCR. Тег вида `v0.1.1` публикует образ с той же версией. Тег должен указывать на коммит из `main` и совпадать с версией в `pyproject.toml`.
 
 - [Запуски GitHub Actions](https://github.com/toruhikaru27-ui/guestbook-workshop/actions)
 - [Пакет GHCR](https://github.com/toruhikaru27-ui/guestbook-workshop/pkgs/container/guestbook-workshop)

@@ -26,7 +26,6 @@ jobs:
           --health-interval 2s --health-timeout 3s --health-retries 15
     env:
       DB_HOST: 127.0.0.1
-      DB_PORT: ${{ job.services.postgres.ports[5432] }}
       POSTGRES_DB: guestbook_test
       POSTGRES_USER: guestbook_test
       POSTGRES_PASSWORD: ''
@@ -38,6 +37,8 @@ jobs:
       - run: uv sync --locked
       - run: uv run --locked ruff check .
       - run: uv run --locked python -m pytest
+        env:
+          DB_PORT: ${{ job.services.postgres.ports[5432] }}
 
   publish:
     needs: check
