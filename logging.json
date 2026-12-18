@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {
+    "json": {"()": "observability.ServerLogFormatter"}
+  },
+  "handlers": {
+    "server": {
+      "class": "logging.StreamHandler",
+      "formatter": "json",
+      "stream": "ext://sys.stderr"
+    }
+  },
+  "loggers": {
+    "uvicorn": {
+      "handlers": ["server"],
+      "level": "INFO",
+      "propagate": false
+    }
+  }
+}

@@ -1,0 +1,16 @@
+route:
+  receiver: guestbook
+  group_by: ['alertname']
+  group_wait: 1s
+  group_interval: 5s
+  repeat_interval: 5m
+
+receivers:
+  - name: guestbook
+    webhook_configs:
+      - url: http://app:8000/alerts/webhook
+        send_resolved: true
+        http_config:
+          authorization:
+            type: Bearer
+            credentials_file: /run/secrets/alert_webhook_token
