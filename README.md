@@ -1,74 +1,53 @@
-# 📒 guestbook — стартовый репозиторий воркшопа
+# Гостевая книга
 
-Небольшая **гостевая книга** на FastAPI: можно оставить сообщение и посмотреть все оставленные. Данные хранятся в PostgreSQL.
+Гостевая книга на FastAPI хранит сообщения в PostgreSQL. Для запуска нужны Docker и Docker Compose v2.
 
-## Что умеет
+## Запуск
 
-- `GET /` — приветствие
-- `GET /health` — проверка «жив ли сервис»
-- `GET /messages` — список сообщений (новые сверху)
-- `POST /messages` — добавить сообщение: тело `{"author": "...", "text": "..."}`
-
-## Текущее состояние: «работает у меня»
-
-Честно предупреждаем: сейчас проект заводится только у автора и только если звёзды сошлись. А именно:
-
-- зависимости лежат в `requirements.txt` и никак не зафиксированы;
-- адрес базы и **пароль зашиты прямо в `main.py`**;
-- нет ни `Dockerfile`, ни `compose.yaml` — базу нужно поднимать и настраивать руками;
-- нет `.gitignore`, нет `.env`.
-
-Вот как автор запускает это у себя (и почему так оставлять нельзя):
+Выполните из корня репозитория.
 
 ```bash
-pip install -r requirements.txt
-# ... где-то локально поднят PostgreSQL с базой guestbook и тем самым паролем из кода ...
-uvicorn main:app
+cp .env.example .env
 ```
 
-## 🎯 Ваша задача
-
-**Нужно получить** тот же проект, доведённый до прода:
-
-- зависимости зафиксированы через **uv** (`pyproject.toml` + `uv.lock`), версия Python закреплена;
-- есть **Dockerfile** и **.dockerignore**, образ собирается;
-- есть **compose.yaml**, поднимающий приложение **и** PostgreSQL одной командой, с правильным порядком запуска и хранением данных;
-- настройки собраны в один конфиг на **pydantic-settings**, в коде нет `os.environ` вразнобой;
-- **секретов нет ни в коде, ни в коммите**: они живут в `.env` (в `.gitignore`), а в репозитории лежит `.env.example`.
-
-**Бизнес-логику менять не нужно** (эндпоинты и SQL уже работают) — вы работаете с упаковкой, конфигурацией и запуском.
-
-## 🚀 Как начать
-
-1. Форкните репозиторий воркшопа к себе (кнопка **Fork**).
-2. Склонируйте форк и заведите рабочую ветку:
+Задайте собственный пароль в `.env` в переменной `POSTGRES_PASSWORD`. Файл `.env` исключён из Git и контекста сборки Docker.
 
 ```bash
-git clone https://github.com/ВАШ-ЛОГИН/guestbook-workshop.git
-cd guestbook-workshop
-git switch -c to-prod
+docker compose up --build -d --wait
 ```
 
-3. Выполнить задание, сверяясь с критериями.
+По умолчанию API доступен на `http://localhost:3000`, а Swagger UI — на `http://localhost:3000/docs`. Порт приложения задаётся переменной `APP_PORT`. Приложение ждёт готовности PostgreSQL по healthcheck. Compose хранит данные базы в томе `postgres_data`.
 
-## ✅ Критерии готовности
+## API
 
-- [ ] Зависимости на **uv**: есть `pyproject.toml` и `uv.lock`, `requirements.txt` удалён, версия Python закреплена (`.python-version`)
-- [ ] Есть **`.gitignore`** с `.venv`, `.env`, `__pycache__`
-- [ ] Настройки собраны в **`config.py`** (pydantic-settings); в `main.py` нет зашитых адреса и пароля
-- [ ] Секретов нет ни в коде, ни в коммите: `.env` в `.gitignore`, в репозитории есть **`.env.example`**, в `compose.yaml` пароль через **`${...}`**
-- [ ] Есть **`Dockerfile`** (зависимости ставятся до кода, `--host 0.0.0.0`) и **`.dockerignore`** (без `.env`, `.git`, `.venv`)
-- [ ] **`compose.yaml`** поднимает `app` + `db`; наружу проброшен только `app`; есть `depends_on: service_healthy`, `healthcheck` и `volume`
-- [ ] **Приёмочный тест пройден:** сообщение добавляется, отображается и переживает `down`/`up`
-- [ ] `проверка через git grep` не находит ничего; работа влита в `main` через merge
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET /` | Приветствие |
+| `GET /health` | Проверка состояния приложения |
+| `GET /messages` | Сообщения, начиная с новых |
+| `POST /messages` | Добавление сообщения с полями `author` и `text` |
 
-## 🏁 Как завершить
+## Приёмочная проверка
+
+Если вы меняли `APP_PORT`, подставьте его в адрес.
 
 ```bash
-git add .
-git commit -m "chore: гостевая книга доведена до прода (uv, Docker, Compose, конфиг)"
-git switch main
-git merge to-prod
-git push -u origin main
+url=http://localhost:3000
+curl -fsS "$url/health"
+curl -fsS -X POST "$url/messages" \
+  -H 'Content-Type: application/json' \
+  -d '{"author":"Workshop","text":"Persistence check"}'
+curl -fsS "$url/messages"
+
+docker compose down
+docker compose up -d --wait
+curl -fsS "$url/messages"
 ```
 
+Сообщение `Persistence check` должно присутствовать в обоих ответах `GET /messages`. Обычный `docker compose down` сохраняет том базы. Команда `docker compose down -v` удаляет том вместе с сообщениями.
+
+## Зависимости
+
+Версия Python закреплена в `.python-version`. Команда `uv sync --locked` устанавливает зависимости из `uv.lock`. Docker устанавливает их отдельным слоем перед копированием кода приложения.
+
+Исходный проект — [hexlet-education-track/guestbook-workshop](https://github.com/hexlet-education-track/guestbook-workshop).

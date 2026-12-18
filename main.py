@@ -4,12 +4,20 @@ import psycopg
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-DATABASE_URL = ""
+from config import settings
+
+
 GREETING = "Добро пожаловать в гостевую книгу!"
 
 
 def connect():
-    return psycopg.connect(DATABASE_URL)
+    return psycopg.connect(
+        host=settings.db_host,
+        port=settings.db_port,
+        dbname=settings.postgres_db,
+        user=settings.postgres_user,
+        password=settings.postgres_password.get_secret_value(),
+    )
 
 
 @asynccontextmanager
