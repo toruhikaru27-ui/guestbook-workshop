@@ -24,6 +24,7 @@ docker compose up --build -d --wait
 | --- | --- |
 | `GET /` | Приветствие |
 | `GET /health` | Проверка состояния приложения |
+| `GET /version` | Версия запущенного образа |
 | `GET /messages` | Сообщения, начиная с новых |
 | `POST /messages` | Добавление сообщения с полями `author` и `text` |
 
@@ -51,3 +52,12 @@ curl -fsS "$url/messages"
 Версия Python закреплена в `.python-version`. Команда `uv sync --locked` устанавливает зависимости из `uv.lock`. Docker устанавливает их отдельным слоем перед копированием кода приложения.
 
 Исходный проект — [hexlet-education-track/guestbook-workshop](https://github.com/hexlet-education-track/guestbook-workshop).
+
+## CI и релизы
+
+GitHub Actions запускает Ruff и pytest с PostgreSQL на каждый push и pull request. После успешной проверки push в `main` публикует образ `:latest` в GHCR. Тег вида `v0.1.0` публикует образ с той же версией. Тег должен указывать на коммит из `main` и совпадать с версией в `pyproject.toml`.
+
+- [Запуски GitHub Actions](https://github.com/toruhikaru27-ui/guestbook-workshop/actions)
+- [Пакет GHCR](https://github.com/toruhikaru27-ui/guestbook-workshop/pkgs/container/guestbook-workshop)
+- [История версий](CHANGELOG.md)
+- [Выкат, диагностика и откат](RUNBOOK.md)
