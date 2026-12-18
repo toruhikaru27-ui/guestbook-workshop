@@ -7,7 +7,7 @@ ENV UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy PYTHONUNBUFFERED=1
 COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --locked --no-dev --no-install-project
 
-ARG APP_VERSION=0.1.1
+ARG APP_VERSION=0.2.0
 ENV APP_VERSION=${APP_VERSION}
 
 COPY --chmod=0644 main.py config.py ./
